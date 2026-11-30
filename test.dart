@@ -1,43 +1,29 @@
-abstract class Bank {
-  String name;
-  double rate;
+class Laptop {
 
-  Bank(this.name, this.rate);
+  turnOn() {
+    print("Laptop turned on");
+  }
 
-  void interest();
-
-  void display() {
-    print("Bank Name: $name");
+  turnOff() {
+    print("Laptop turned off");
   }
 }
 
-class SBI extends Bank {
-
-  SBI(String name, double rate) : super(name, rate);
-
+class MacBook implements Laptop {
   @override
-  void interest() {
-    print("The rate of interest of SBI is $rate");
+  turnOn() {
+    print("MacBook turned on");
   }
-}
-
-class ICICI extends Bank {
-
-  ICICI(String name, double rate) : super(name, rate);
-
   @override
-  void interest() {
-    print("The rate of interest of ICICI is $rate");
+  turnOff() {
+    print("MacBook turned off");
   }
-}
 
+}
 void main() {
-  SBI sbi = SBI("SBI", 8.4);
-  ICICI icici = ICICI("ICICI", 7.3);
-
-  sbi.interest();
-  icici.interest();
-  icici.display();
+  var macBook = MacBook();
+  macBook.turnOn();
+  macBook.turnOff();  
 }
 
 
