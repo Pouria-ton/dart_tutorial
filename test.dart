@@ -1,29 +1,27 @@
-class Laptop {
+abstract class Animal {
 
-  turnOn() {
-    print("Laptop turned on");
-  }
+  String name;
+  double speed;
 
-  turnOff() {
-    print("Laptop turned off");
-  }
+  Animal(this.name, this.speed);
+
+  void run();
 }
 
-class MacBook implements Laptop {
+mixin CanRun on Animal {
+
   @override
-  turnOn() {
-    print("MacBook turned on");
-  }
-  @override
-  turnOff() {
-    print("MacBook turned off");
-  }
+  void run() => print("$name is Running at speed $speed");
+}
+
+class Dog extends Animal with CanRun {
+
+  Dog(String name, double speed) : super(name, speed);
 
 }
 void main() {
-  var macBook = MacBook();
-  macBook.turnOn();
-  macBook.turnOff();  
+  var dog = Dog("My Dog", 25);
+  dog.run(); 
 }
 
 
