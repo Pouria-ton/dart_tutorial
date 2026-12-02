@@ -1,27 +1,23 @@
-abstract class Animal {
+class Person {
+  String firstName;
+  String lastName;
 
-  String name;
-  double speed;
+  Person(this.firstName, this.lastName);
 
-  Animal(this.name, this.speed);
-
-  void run();
-}
-
-mixin CanRun on Animal {
-
-  @override
-  void run() => print("$name is Running at speed $speed");
-}
-
-class Dog extends Animal with CanRun {
-
-  Dog(String name, double speed) : super(name, speed);
-
+  factory Person.fromMap(Map<String, Object> map) {
+    final firstName = map["firstName"] as String;
+    final lastName = map["lastName"] as String;
+    return Person(firstName, lastName);
+  }
 }
 void main() {
-  var dog = Dog("My Dog", 25);
-  dog.run(); 
+
+  final person = Person("John", "Doe");
+  final person2 = Person.fromMap({"firstName" : "Harry", "lastName" : "Potter"});
+
+  print("From normal constructor: ${person.firstName} ${person.lastName}");
+  print("From factory constructor: ${person2.firstName} ${person2.lastName}");
+  
 }
 
 
