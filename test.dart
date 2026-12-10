@@ -1,18 +1,21 @@
-void main(){
+class Person {
+  // declaring late variables
+  late String fullName = _getFullName();
+  late String firstName = fullName.split(" ").first;
+  late String lastName = fullName.split(" ").last;
 
-String? name;
-
-name = "John";
-
-name = null;
-
-if(name == null){
-print("Name is null");
+// method
+  String _getFullName() {
+    print("_getFullName is called");
+    return "John Doe";
+  }
 }
-
-String name1 = name ?? "Stranger";
-print(name1);
-
-String name2 = name!;
-print(name2);
+// main method
+void main() {
+  print("Start");
+  Person person = Person();
+  print("First Name: ${person.firstName}");
+  print("Last Name: ${person.lastName}");
+  print("Full Name: ${person.fullName}");
+  print("End");
 }
